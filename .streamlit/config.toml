@@ -1,0 +1,6 @@
+[server]
+maxUploadSize = 10   # MB, same limit as the app's own check
+
+[theme]
+base = "light"
+primaryColor = "#ff5000"

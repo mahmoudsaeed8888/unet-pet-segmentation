@@ -1,0 +1,7 @@
+# dataset (download it from the Oxford-IIIT Pet page, see README)
+data/
+# the 4 trained models from the loss comparison (the selected one is app/unet_pets.pt)
+outputs/*.pt
+__pycache__/
+.ipynb_checkpoints/
+.claude/
