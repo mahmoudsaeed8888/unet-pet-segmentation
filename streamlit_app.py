@@ -33,7 +33,9 @@ st.set_page_config(page_title="Pet Segmentation with U-Net", page_icon="🐾", l
 
 @st.cache_resource
 def load_model():
-    torch.set_num_threads(max(1, os.cpu_count() or 1))
+    # Community Cloud gives the app ~2 CPUs but os.cpu_count() reports the whole host;
+    # more threads than real cores makes every forward pass much slower.
+    torch.set_num_threads(min(2, os.cpu_count() or 1))
     model = UNet(base=32)
     model.load_state_dict(torch.load(os.path.join(APP, "unet_pets.pt"), map_location="cpu"))
     model.eval()
